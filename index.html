@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل التشطيبات الشامل — شقق وفيلات في مصر 2026</title>
+<meta name="description" content="كتاب تفاعلي بالمصري: مصطلحات التشطيبات بالإنجليزي ونطقها ومعناها، نماذج جاهزة، وأخبار جديدة في التشطيبات والمطابخ والحدائق.">
+<meta name="theme-color" content="#1b2a41">
+<link rel="preload" href="fonts/alexandria-arabic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="prog"></div>
+<header class="top">
+  <button id="menuBtn" class="ib" aria-label="الفهرس">☰</button>
+  <a class="brand" href="#/"><span class="logo">ت</span><b>دليل التشطيبات</b></a>
+  <nav class="tabs" id="tabs">
+    <a href="#/" data-t="home">الرئيسية</a>
+    <a href="#/book" data-t="book">الكتاب</a>
+    <a href="#/terms" data-t="terms">المصطلحات</a>
+    <a href="#/forms" data-t="forms">النماذج</a>
+    <a href="#/news" data-t="news">الجديد <i id="newsDot" hidden></i></a>
+  </nav>
+  <div class="tools">
+    <button id="srchBtn" class="ib" aria-label="بحث">🔍</button>
+    <button id="fsBtn" class="ib" aria-label="حجم الخط">Aa</button>
+    <button id="themeBtn" class="ib" aria-label="الوضع الليلي">🌓</button>
+  </div>
+</header>
+<div id="srch" class="srch" hidden>
+  <div class="srchbox"><input id="q" type="search" placeholder="ابحث: عزل، كابل، فوجة، Back-buttering…" autocomplete="off"><button id="qx" class="ib">✕</button></div>
+  <div id="qres"></div>
+</div>
+<aside id="side" class="side"><div class="sidehead"><b>فهرس الكتاب</b><button id="sideX" class="ib">✕</button></div><div id="sideBody"></div></aside>
+<div id="scrim" hidden></div>
+<main id="app"><div class="skel"><i></i><i></i><i></i></div></main>
+<footer class="foot">كتاب «مدير شركة تشطيبات محترف» — ترجمة وإعداد م. سامح هباش عن مصادر عالمية موثوقة · علم ينتفع به، صدقة جارية على روح أمي</footer>
+<div id="printArea"></div>
+<script src="app.js"></script>
+</body></html>
