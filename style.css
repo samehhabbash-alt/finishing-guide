@@ -122,3 +122,12 @@ h2.sec:before{content:"";width:8px;height:1.4em;background:var(--gold);border-ra
 .tabs a.on .ti{transform:scale(1.08)}
 .tabs i{top:4px;left:12px}
 @media(max-width:760px){.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:.15rem;overflow:visible}.tabs a{min-width:0;padding:.35rem .1rem}.tabs .ti{font-size:1.75rem}.tabs .tl{font-size:.72rem}}
+
+.tabs .ti{width:3.2rem;height:3.2rem;border-radius:50%;background-size:cover;background-position:center;border:2.5px solid rgba(255,255,255,.35);font-size:0;filter:none;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.tabs a.on .ti{border-color:#1b2a41;transform:scale(1.06)}
+@media(max-width:760px){.tabs .ti{width:2.9rem;height:2.9rem}}
+.tban{min-height:9rem;border-radius:18px;background-size:cover;background-position:center;display:flex;align-items:flex-end;margin:0 0 1rem;overflow:hidden;position:relative;border-bottom:4px solid var(--gold)}
+.tban>div{width:100%;padding:3rem 1.1rem .9rem;background:linear-gradient(0deg,rgba(15,25,42,.92),rgba(15,25,42,0));color:#fff}
+.tban b{display:block;font-size:1.35rem}.tban span{font-size:.9rem;color:var(--gold2)}
+.gban{height:6.5rem;border-radius:16px;background-size:cover;background-position:center;display:flex;align-items:flex-end;overflow:hidden;margin-bottom:.6rem}
+.gban h3{margin:0;width:100%;padding:2.2rem 1rem .6rem;color:#fff;font-size:1.1rem;background:linear-gradient(0deg,rgba(15,25,42,.9),rgba(15,25,42,0))}

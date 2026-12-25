@@ -22,9 +22,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)ret
 // progress
 addEventListener('scroll',()=>{const h=document.documentElement;$('#prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100)+'%'},{passive:true});
 function tab(t){$$('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t))}
+const BN={book:['📚','الكتاب','٥٩ بابًا من الاستقبال للتسليم'],terms:['🔤','قاموس المصطلحات','الإنجليزي ونطقه بالمصري ومعناه'],forms:['📝','النماذج الجاهزة','افتح أو اطبع'],news:['📰','جديد التشطيبات والمطابخ والحدائق','أخبار بالمصري مع المصطلح ونطقه']};
+const banner=t=>`<div class="tban" style="background-image:url(img/tabs/${t}.webp)"><div><b>${BN[t][0]} ${BN[t][1]}</b><span>${BN[t][2]}</span></div></div>`;
 const chLabel=c=>c.num&&c.num!==c.title?c.num:'';
 const chCard=c=>`<a href="#/ch/${c.id}"><span class="n">${esc(chLabel(c)||'مقدمة')}</span><span class="t">${esc(c.title)}<small>${AR(c.mins)} دقيقة قراءة · ${AR(c.secs.length)} قسم</small></span></a>`;
-function groupsHTML(){return TOC.groups.map(g=>`<div class="grp"><h3>${g.icon} ${esc(g.name)}</h3><div class="chl">${g.ids.map(id=>chCard(CH[id])).join('')}</div></div>`).join('')}
+const GI=['tabs/forms','c_i02','c_i04','c_i01','c_i08','c_i11','c_i14','c_i13','c_i19','c_i23','c_i18'];
+function groupsHTML(){return TOC.groups.map((g,i)=>`<div class="grp"><div class="gban" style="background-image:url(img/${GI[i]}.webp)"><h3>${g.icon} ${esc(g.name)}</h3></div><div class="chl">${g.ids.map(id=>chCard(CH[id])).join('')}</div></div>`).join('')}
 async function loadNews(){if(!NEWS){try{NEWS=await J('data/news.json?t='+Date.now(),1)}catch(e){NEWS={items:[],updated:''}}}return NEWS}
 const catN={finishing:'تشطيبات',kitchens:'مطابخ',gardens:'حدائق'};
 const dAr=d=>{try{return new Date(d).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric'})}catch(e){return d}};
@@ -41,7 +44,7 @@ async function home(){
  <h2 class="sec">أبواب الكتاب</h2>${groupsHTML()}`;
  $('#hs').onsubmit=e=>{e.preventDefault();openSearch($('#hs input').value)};
 }
-function book(){tab('book');$('#app').innerHTML=`<h2 class="sec">فهرس الكتاب</h2>${groupsHTML()}`}
+function book(){tab('book');$('#app').innerHTML=banner('book')+`${groupsHTML()}`}
 async function chapter(id,sec){
  tab('book');const c=CH[id];if(!c){location.hash='#/';return}
  LS.s('last',id);$('#app').innerHTML='<div class="skel"><i></i><i></i><i></i></div>';
@@ -60,7 +63,7 @@ async function chapter(id,sec){
 function printSec(h){const w=document.createElement('div');let n=h.cloneNode(true);n.querySelectorAll('button').forEach(b=>b.remove());w.appendChild(n);let x=h.nextElementSibling;while(x&&x.tagName!=='H2'){w.appendChild(x.cloneNode(true));x=x.nextElementSibling}$('#printArea').innerHTML=w.innerHTML;setTimeout(()=>print(),50)}
 async function terms(q0){
  tab('terms');if(!TERMS)TERMS=await J('data/terms.json');
- $('#app').innerHTML=`<h2 class="sec">قاموس المصطلحات (${AR(TERMS.length)})</h2><div class="tbar"><input id="tq" placeholder="ابحث بالإنجليزي أو النطق أو المعنى…" value="${esc(q0||'')}"><div class="az" id="az"></div></div><div id="tl"></div><p style="text-align:center"><button class="btn" id="more" hidden>عرض المزيد</button></p>`;
+ $('#app').innerHTML=banner('terms')+`<h2 class="sec">${AR(TERMS.length)} مصطلحًا</h2><div class="tbar"><input id="tq" placeholder="ابحث بالإنجليزي أو النطق أو المعنى…" value="${esc(q0||'')}"><div class="az" id="az"></div></div><div id="tl"></div><p style="text-align:center"><button class="btn" id="more" hidden>عرض المزيد</button></p>`;
  let letter='',lim=60,list=[];
  const L=['الكل',...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
  $('#az').innerHTML=L.map(l=>`<button data-l="${l==='الكل'?'':l}" class="${l==='الكل'?'on':''}">${l}</button>`).join('');
@@ -71,7 +74,7 @@ async function terms(q0){
 function forms(){
  tab('forms');
  const F=[['📝','نموذج ١: استمارة استقبال طلب شغل','تتملى مع العميل في المحادثة (فيسبوك / إنستجرام / موقع)',/نموذج \(١\)/],['📏','نموذج ٢: ورقة رفع المقاسات','للمهندس أو الفني في الموقع',/نموذج \(٢\)/],['🧮','ورقة الحصر (Quantity Take-off)','حساب الكميات والهالك',/ورقة الحصر/],['📃','عقد مقاولة تشطيب كامل','نموذج العقد مع الملاحق',/عقد مقاولة أعمال تشطيب/],['🔎','محضر حالة الموقع قبل البدء','ملحق (٩) من العقد',/ملحق \(9\)/],['🔑','محضر استلام ابتدائي','ملحق (٧)',/ملحق \(7\)/],['🔁','أمر تغيير / ملحق','ملحق (٦)',/ملحق \(6\)/],['✅','قايمة الملاحظات (Snag List)','قبل التسليم النهائي',/قايمة الملاحظات/]];
- let h='<h2 class="sec">النماذج الجاهزة</h2><p style="color:var(--mut)">افتح النموذج أو اطبعه مباشرة (🖨) وهيطلع لوحده من غير باقي الصفحة.</p>';
+ let h=banner('forms')+'<p style="color:var(--mut)">افتح النموذج أو اطبعه مباشرة (🖨) وهيطلع لوحده من غير باقي الصفحة.</p>';
  for(const [ic,t,d,re] of F){let hit;for(const c of TOC.chapters){const s=c.secs.find(s=>re.test(s[1]));if(s){hit=[c.id,s[0]];break}}if(!hit)continue;h+=`<div class="fc"><span class="ic">${ic}</span><div><h3>${t}</h3><p>${d}</p></div><a class="btn" href="#/ch/${hit[0]}/${hit[1]}">فتح</a><button class="btn" data-pf="${hit[0]}|${hit[1]}">🖨 طباعة</button></div>`}
  $('#app').innerHTML=h;
  $('#app').onclick=async e=>{const b=e.target.closest('[data-pf]');if(!b)return;const [c,s]=b.dataset.pf.split('|');if(!cache[c])cache[c]=await (await fetch(`ch/${c}.html`)).text();const d=document.createElement('div');d.innerHTML=cache[c];const hh=d.querySelector('#'+s);const w=document.createElement('div');w.appendChild(hh.cloneNode(true));let x=hh.nextElementSibling;while(x&&x.tagName!=='H2'){w.appendChild(x.cloneNode(true));x=x.nextElementSibling}$('#printArea').innerHTML=w.innerHTML;setTimeout(()=>print(),50)};
@@ -80,7 +83,7 @@ async function news(){
  tab('news');$('#app').innerHTML='<div class="skel"><i></i><i></i></div>';const n=await loadNews();LS.s('seen',n.updated||'');$('#newsDot').hidden=true;
  let cat='';
  const draw=()=>{$('#nl').innerHTML=n.items.filter(x=>!cat||x.cat===cat).map(newsCard).join('')||'<p>مفيش أخبار دلوقتي.</p>'};
- $('#app').innerHTML=`<h2 class="sec">جديد التشطيبات والمطابخ والحدائق</h2><p style="color:var(--mut)">آخر تحديث: <b>${n.updated?dAr(n.updated):'—'}</b> · ${esc(n.note||'')}</p><div class="chips" id="ch"><button class="on" data-c="">الكل</button><button data-c="finishing">تشطيبات</button><button data-c="kitchens">مطابخ</button><button data-c="gardens">حدائق</button></div><div id="nl"></div>`;
+ $('#app').innerHTML=banner('news')+`<p style="color:var(--mut)">آخر تحديث: <b>${n.updated?dAr(n.updated):'—'}</b> · ${esc(n.note||'')}</p><div class="chips" id="ch"><button class="on" data-c="">الكل</button><button data-c="finishing">تشطيبات</button><button data-c="kitchens">مطابخ</button><button data-c="gardens">حدائق</button></div><div id="nl"></div>`;
  $('#ch').onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;$$('#ch button').forEach(x=>x.classList.toggle('on',x===b));draw()};draw();
 }
 // search
